@@ -364,8 +364,8 @@ footer{margin-top:72px;padding:26px 0 120px;border-top:1px solid var(--line);col
 <!-- EXPERIENCE -->
 <section class="scene" id="experience">
   <p class="kick rv">Experience</p>
-  <h2 class="h2 wide rv">Today I review TikTok e-commerce cases.</h2>
-  <p class="lead rv">I work night shift for a BPO on a TikTok e-commerce account: reviewing cases, applying platform policy, and helping prevent fraud. Case details are confidential, so I show the skills, not the files.</p>
+  <h2 class="h2 wide rv">Today I work in risk and fraud review for e-commerce.</h2>
+  <p class="lead rv">I work night shift for a BPO on an e-commerce account: reviewing cases, applying policy, and helping catch risk and fraud. Client details are confidential, so I show the skills, not the files.</p>
   <ul class="xpmeta rv"><li>Quality and risk control analyst</li><li>5 days a week, 9-hour shift</li><li>Night shift, Philippine time</li></ul>
   <div class="trio">
     <div class="card rv"><h3>What I do</h3><ul>
@@ -379,7 +379,7 @@ footer{margin-top:72px;padding:26px 0 120px;border-top:1px solid var(--line);col
       <li>Steady work to targets on long shifts</li></ul></div>
     <div class="card rv d2"><h3>How it helps you</h3><ul>
       <li>I follow rules carefully and write down my reasoning</li>
-      <li>I'm comfortable with seller and order issues on TikTok Shop</li>
+      <li>I'm comfortable with seller and order issues on online marketplaces</li>
       <li>I treat client data as private</li></ul></div>
   </div>
 </section>
@@ -449,11 +449,11 @@ footer{margin-top:72px;padding:26px 0 120px;border-top:1px solid var(--line);col
 <div class="evgate" id="evgate" hidden role="dialog" aria-modal="true" aria-labelledby="evt">
   <form class="evform" id="evform" autocomplete="off">
     <h3 id="evt">Before you look</h3>
-    <p>Add your name if you like, so I know who to thank. Both fields are optional.</p>
-    <label for="evn">Your name</label><input type="text" id="evn" maxlength="80">
-    <label for="eve">Your email</label><input type="email" id="eve" maxlength="120">
+    <p>Leave your name and email to see the documents. I only use it to follow up with you.</p>
+    <label for="evn">Your name</label><input type="text" id="evn" maxlength="80" required autocomplete="name">
+    <label for="eve">Your email</label><input type="email" id="eve" maxlength="120" required autocomplete="email">
     <input class="hp" type="text" id="evhp" tabindex="-1" aria-hidden="true">
-    <div class="row"><button class="btn" type="submit">Show me</button><button class="btn ghost" type="button" id="evskip">Just show me</button><button class="btn ghost" type="button" id="evclose">Cancel</button></div>
+    <div class="row"><button class="btn" type="submit">Show me</button><button class="btn ghost" type="button" id="evclose">Cancel</button></div>
   </form>
 </div>
 <!--EVIDENCE_END-->
@@ -554,10 +554,6 @@ var PROJECTS=[
   did:["Wrote the concept, song and counting game","Directed the look, music and timing","Published it as an interactive page"],
   tools:["Claude","Web animation"],result:["84 seconds, 10 scenes","Plays in any browser"],
   honest:"Built with AI as the animator, directed by me. It shows how I can turn an idea into finished content fast.",link:""},
- {id:"medva",cat:"Healthcare VA",cv:"c6",ic:"heart",status:"building",t:"Medical VA practice hub",s:"My training ground for healthcare admin work.",
-  did:["Studying US health insurance terms","Practising SOAP notes and referral letters with made-up patients","Learning clinic scheduling and intake basics"],
-  tools:["Google Docs","Practice templates"],result:["Practice samples will be posted here as they're finished"],
-  honest:"Still in training. Nothing here uses real patient data.",link:""},
  {id:"n8n",cat:"Automation",cv:"c1",ic:"flow",status:"building",t:"Free workflow automation setup",s:"Learning to automate repeat tasks with a self-hosted tool.",
   did:["Installed the automation tool on my own computer at no cost","Writing my first workflows, like a daily reminder"],
   tools:["n8n","Docker"],result:["First working workflow coming soon"],
@@ -565,7 +561,7 @@ var PROJECTS=[
 ];
 var SERVICES=[
  {t:"Quality and content review",ic:"check",s:"Check listings, posts, orders or records against your rules.",
-  items:["A checklist built from your standards","A fix list with reasons, not just flags","Consistent decisions, written down"],proof:"This is my day job: reviewing fraud and moderation cases for a TikTok e-commerce account."},
+  items:["A checklist built from your standards","A fix list with reasons, not just flags","Consistent decisions, written down"],proof:"This is my day job: risk and fraud review for e-commerce."},
  {t:"Customer and case support",ic:"chat",s:"Answer, track and close cases so nothing slips.",
   items:["Polite, clear replies","A simple log of every case","A heads-up on tricky ones before they escalate"],proof:"Earlier and current roles are in customer support and case handling."},
  {t:"Spreadsheets and trackers",ic:"grid",s:"Google Sheets or Excel set up for tasks, deadlines and progress.",
@@ -589,9 +585,7 @@ var PROOF=[
  {s:"ready",t:"A tracker workbook I run daily",d:"Task log, typing trend, trackers. I can screen-share it."},
  {s:"ready",t:"US-hour overnight schedule",d:"11 PM to 8 AM Philippine time, Mon to Fri."},
  {s:"building",t:"Hand-built Excel samples",d:"Lookups, pivots and charts, each with a recording of me explaining it."},
- {s:"building",t:"6-slide presentation sample",d:"How I handle a case from start to finish, using no real company data."},
- {s:"building",t:"Medical admin practice tasks",d:"Scheduling, intake form and reminder, with made-up patients."},
- {s:"building",t:"Quality and case-handling figures",d:"Only what my employer lets me share. No customer data."}
+ {s:"building",t:"6-slide presentation sample",d:"How I handle a case from start to finish, using no real company data."}
 ];
 var FAQ=[
  ["Are you available during US hours?","Yes. I already work 11 PM to 8 AM Philippine time, Monday to Friday, so US daytime overlap is normal for me."],
@@ -760,10 +754,11 @@ function ping(name,email){
 }
 document.getElementById("evopen").addEventListener("click",function(){gate.hidden=false;document.getElementById("evn").focus()});
 document.getElementById("evclose").addEventListener("click",function(){gate.hidden=true});
-document.getElementById("evskip").addEventListener("click",function(){ping("","");show()});
 form.addEventListener("submit",function(e){e.preventDefault();
   if(document.getElementById("evhp").value){show();return}
-  ping(document.getElementById("evn").value.trim(),document.getElementById("eve").value.trim());show();
+  var n=document.getElementById("evn").value.trim(),m=document.getElementById("eve").value.trim();
+  if(!n||!m){(n?document.getElementById("eve"):document.getElementById("evn")).focus();return}
+  ping(n,m);show();
 });
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!gate.hidden)gate.hidden=true});
 })();
