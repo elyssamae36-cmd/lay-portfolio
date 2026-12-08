@@ -275,6 +275,30 @@ footer{margin-top:72px;padding:26px 0 120px;border-top:1px solid var(--line);col
 .rv.in{opacity:1;transform:none}
 .rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}.arch img{transform:none}}
+
+.evbox{margin-top:36px;padding:28px;border:1px solid var(--line);border-radius:22px;background:var(--surface);text-align:center}
+.evbox h3{font-family:var(--serif,inherit);margin:0 0 6px;font-size:1.5rem}
+.evbox p{margin:0 auto 16px;max-width:52ch;color:var(--muted)}
+.evpanel{margin-top:28px}
+.evgrid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.evcard{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.evcard a.th{display:block;background:var(--surface2);aspect-ratio:4/3;overflow:hidden}
+.evcard a.th img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.evcard .evb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.evcard h4{margin:0;font-size:1.05rem;line-height:1.3}
+.evcard p{margin:0;font-size:.92rem;color:var(--muted)}
+.evcard .evl{margin-top:auto;font-size:.9rem;font-weight:600;color:var(--accent)}
+.evcard.req{border-style:dashed;justify-content:center;padding:18px}
+.evnote{margin:16px 0 0;font-size:.88rem;color:var(--muted);text-align:center}
+.evgate{position:fixed;inset:0;z-index:96;background:rgba(15,8,5,.62);display:grid;place-items:center;padding:16px}
+.evgate[hidden]{display:none}
+.evform{background:var(--surface);color:var(--ink);border-radius:22px;padding:26px;width:min(100%,440px);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.evform h3{margin:0 0 6px;font-size:1.4rem}
+.evform p{margin:0 0 14px;color:var(--muted);font-size:.95rem}
+.evform label{display:block;font-size:.85rem;font-weight:600;margin:10px 0 4px}
+.evform input[type=text],.evform input[type=email]{width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit}
+.evform .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.evform .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 </style>
 
 <header class="hd" id="hd">
@@ -404,6 +428,36 @@ footer{margin-top:72px;padding:26px 0 120px;border-top:1px solid var(--line);col
   <h2 class="h2 wide rv">Ready, or honestly marked as building.</h2>
   <p class="lead rv">If it says <b>Ready</b>, I can show you. If it says <b>Building</b>, I'm making it now and it goes up when it's real.</p>
   <div class="pgrid rv"><div class="plist" id="p-ready"></div><div class="plist" id="p-wip"></div></div>
+
+<!--EVIDENCE_START-->
+<div class="evbox rv" id="evbox">
+  <h3>Want to see the actual documents?</h3>
+  <p>Certificates and records, with private numbers covered. I'll get a quick heads-up that you looked, so I can follow up if you have questions.</p>
+  <button class="btn" id="evopen" type="button">See my evidence</button>
+</div>
+<div class="evpanel" id="evpanel" hidden>
+  <div class="evgrid">
+    <div class="evcard"><a class="th" href="ev_grad.jpg" target="_blank" rel="noopener"><img data-src="ev_grad.jpg" alt="Romblon State University certification of graduation, BS Biology" loading="lazy"></a><div class="evb"><h4>BS Biology, major in Microbiology</h4><p>Romblon State University. Graduated June 5, 2024. Registrar certification, with reference numbers covered.</p><a class="evl" href="ev_grad.jpg" target="_blank" rel="noopener">Open full size</a></div></div>
+    <div class="evcard"><a class="th" href="ev_efset.png" target="_blank" rel="noopener"><img data-src="ev_efset.png" alt="EF SET English certificate, 74 out of 100, C2 Proficient" loading="lazy"></a><div class="evb"><h4>English: C2 Proficient (74/100)</h4><p>EF SET reading and listening test, taken Oct 6, 2025.</p><a class="evl" href="https://cert.efset.org/pevxGG" target="_blank" rel="noopener">Verify on EF SET</a></div></div>
+    <div class="evcard"><a class="th" href="ev_tesda.png" target="_blank" rel="noopener"><img data-src="ev_tesda.png" alt="TESDA certificate of completion, Introduction to Bookkeeping" loading="lazy"></a><div class="evb"><h4>Introduction to Bookkeeping</h4><p>TESDA Online Program, completed Oct 6, 2025.</p><a class="evl" href="ev_tesda.png" target="_blank" rel="noopener">Open full size</a></div></div>
+    <div class="evcard req"><div class="evb"><h4>Civil Service, Professional</h4><p>Passed March 2026. I can show the official result on a call.</p></div></div>
+    <div class="evcard req"><div class="evb"><h4>64 WPM at 98% accuracy</h4><p>Timed Monkeytype test. I'll retake it live on a call, so you see it happen.</p></div></div>
+    <div class="evcard req"><div class="evb"><h4>My daily workbook</h4><p>The trackers I run every day. I can screen-share it on a call. It stays private.</p></div></div>
+  </div>
+  <p class="evnote">Work from my employer is never shown, because it's confidential.</p>
+</div>
+<div class="evgate" id="evgate" hidden role="dialog" aria-modal="true" aria-labelledby="evt">
+  <form class="evform" id="evform" autocomplete="off">
+    <h3 id="evt">Before you look</h3>
+    <p>Add your name if you like, so I know who to thank. Both fields are optional.</p>
+    <label for="evn">Your name</label><input type="text" id="evn" maxlength="80">
+    <label for="eve">Your email</label><input type="email" id="eve" maxlength="120">
+    <input class="hp" type="text" id="evhp" tabindex="-1" aria-hidden="true">
+    <div class="row"><button class="btn" type="submit">Show me</button><button class="btn ghost" type="button" id="evskip">Just show me</button><button class="btn ghost" type="button" id="evclose">Cancel</button></div>
+  </form>
+</div>
+<!--EVIDENCE_END-->
+
 </section>
 
 <!-- WAYS -->
@@ -686,5 +740,31 @@ function onScroll(){tick=false;var y=window.scrollY||0,h=root.scrollHeight-windo
  hd.classList.toggle("solid",y>30);root.style.setProperty("--prog",h>0?(y/h).toFixed(4):"0");
  root.style.setProperty("--py",(Math.min(y,900)*.07).toFixed(1)+"px");stk.classList.toggle("show",y>window.innerHeight*.7)}
 window.addEventListener("scroll",function(){if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
+})();
+</script>
+
+<script>
+(function(){
+var EV_ENDPOINT="https://script.google.com/macros/s/AKfycbztdXow2LXyW93V07e48XsrVgHPFzF_pFlz6D6mMkKX10x7GuDRA1sUe1co5hPaLNeVxQ/exec";
+var box=document.getElementById("evbox"),panel=document.getElementById("evpanel"),gate=document.getElementById("evgate"),form=document.getElementById("evform");
+if(!box)return;
+function show(){
+  panel.hidden=false;box.hidden=true;gate.hidden=true;
+  var im=panel.querySelectorAll("img[data-src]");for(var i=0;i<im.length;i++){im[i].src=im[i].getAttribute("data-src")}
+  try{sessionStorage.setItem("evseen","1")}catch(e){}
+  panel.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function ping(name,email){
+  if(!EV_ENDPOINT)return;
+  try{fetch(EV_ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify({name:name||"",email:email||"",page:location.href,time:new Date().toISOString()})})}catch(e){}
+}
+document.getElementById("evopen").addEventListener("click",function(){gate.hidden=false;document.getElementById("evn").focus()});
+document.getElementById("evclose").addEventListener("click",function(){gate.hidden=true});
+document.getElementById("evskip").addEventListener("click",function(){ping("","");show()});
+form.addEventListener("submit",function(e){e.preventDefault();
+  if(document.getElementById("evhp").value){show();return}
+  ping(document.getElementById("evn").value.trim(),document.getElementById("eve").value.trim());show();
+});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!gate.hidden)gate.hidden=true});
 })();
 </script>
