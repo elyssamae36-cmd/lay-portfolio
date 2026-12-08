@@ -106,13 +106,13 @@ em{font-style:italic;color:var(--accent)}
 @media (max-width:860px){.hero{grid-template-columns:1fr;min-height:auto;padding-block:96px 24px}.art{max-width:300px}.float{left:-4px}.cue{display:none}}
 
 /* numbers */
-.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:clamp(28px,5vw,56px)}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:clamp(28px,5vw,56px)}
 .num{padding:clamp(18px,3vw,34px) clamp(8px,2vw,24px);border-left:1px solid var(--line)}
 .num:first-child{border-left:0;padding-left:0}
 .num b{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(38px,6.4vw,84px);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .num span{display:block;font-weight:600;font-size:14.5px;margin-top:10px}
 .num small{display:block;color:var(--muted);font-size:13px;line-height:1.4;margin-top:2px}
-@media (max-width:700px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.num:nth-child(3){border-left:0;padding-left:0}.num:nth-child(n+3){border-top:1px solid var(--line)}}
+@media (max-width:700px){.num{padding-inline:10px}.num small{font-size:12px}}
 
 /* accordion rows (services, faq) */
 .acc{border-top:1px solid var(--line)}
@@ -316,9 +316,8 @@ footer{margin-top:72px;padding:26px 0 120px;border-top:1px solid var(--line);col
 <section class="scene" id="numbers" style="padding-top:0">
   <div class="nums">
     <div class="num rv"><b data-n="64">0</b><span>Words per minute</span><small>98% accuracy, Oct 2026</small></div>
-    <div class="num rv d1"><b data-n="30">0</b><span>Tabs in my workbook</span><small>Runs my whole week</small></div>
-    <div class="num rv d2"><b data-n="2">0</b><span>Products designed</span><small>Journal and Excel guide</small></div>
-    <div class="num rv d3"><b data-n="9">0</b><span>Hours a night</span><small>On schedule, Mon to Fri</small></div>
+    <div class="num rv d1"><b data-n="2">0</b><span>Years in BPO</span><small>Support since Aug 2024, QA since Jul 2025</small></div>
+    <div class="num rv d2"><b data-n="9">0</b><span>Hours a night</span><small>On schedule, Mon to Fri</small></div>
   </div>
 </section>
 
@@ -479,7 +478,7 @@ var ICON={
 var PROJECTS=[
  {id:"shop",cat:"Store",cv:"c1",ic:"store",status:"ready",t:"PixelChuckle digital shop",s:"My own storefront for printable journals and guides.",
   did:["Set up a Gumroad store with bank payout and a Payhip store with card payments","Designed the brand, products and listings myself","Approve every listing before it goes live"],
-  tools:["Gumroad","Payhip","Canva","Google Sheets"],result:["2 products designed for the store","Shop email forwarding set up so no enquiry is missed"],
+  tools:["Gumroad","Payhip","Canva","Google Sheets"],result:["Journal and Excel guide listed in the store","Shop email forwarding set up so no enquiry is missed"],
   honest:"I used AI to plan the workflow and write first drafts. The designs, decisions and approvals are mine.",link:"",peek:"",peekNote:""},
  {id:"journal",cat:"Design",cv:"c2",ic:"book",status:"ready",t:"30-Day Life Lessons Journal",s:"A guided printable journal: one lesson a day for 30 days.",
   did:["Designed the cover and every page layout in Canva","Wrote the daily prompts and structure","Exported a print-ready PDF"],
@@ -489,9 +488,9 @@ var PROJECTS=[
   did:["Chose the topics a new user needs first","Designed the guide in Canva","Built the example sheets so every step can be tried"],
   tools:["Excel","Canva"],result:["A short guide beginners can finish in one sitting"],
   honest:"This is the guide I'm using to practise Excel by hand, so I can explain every step in an interview.",link:""},
- {id:"command",cat:"Spreadsheets",cv:"c3",ic:"check",status:"ready",t:"My command center workbook",s:"One 30-tab workbook that runs my work, study and job hunt.",
+ {id:"command",cat:"Spreadsheets",cv:"c3",ic:"check",status:"ready",t:"My command center workbook",s:"One workbook that runs my work, study and job hunt.",
   did:["Daily task log with priority, deadline, status and proof links","Typing log with trend, tools tracker, applications tracker","Interview prep, vocabulary and planning tabs"],
-  tools:["Google Sheets","Excel"],result:["30 tabs in one file","Used every day, with status updates and carry-over of unfinished tasks"],
+  tools:["Google Sheets","Excel"],result:["Task, typing, job-hunt and study trackers in one file","Used every day, with status updates and carry-over of unfinished tasks"],
   honest:"AI helped me set up the structure. I keep it updated daily, and I'm learning to rebuild the formulas by hand.",link:"",peek:"peek_command.jpg",peekNote:"A real view of my workbook. Private details are removed."},
  {id:"fb",cat:"Content",cv:"c4",ic:"paint",status:"ready",t:"PixelChuckle brand and Facebook page",s:"A friendly cat-chef mascot brand and page designed to sell.",
   did:["Designed the mascot, colours, cover and profile photo","Planned the content so posts point to the products","Runs as the front door to my shop"],
@@ -516,7 +515,7 @@ var SERVICES=[
  {t:"Customer and case support",ic:"chat",s:"Answer, track and close cases so nothing slips.",
   items:["Polite, clear replies","A simple log of every case","A heads-up on tricky ones before they escalate"],proof:"Earlier and current roles are in customer support and case handling."},
  {t:"Spreadsheets and trackers",ic:"grid",s:"Google Sheets or Excel set up for tasks, deadlines and progress.",
-  items:["Dropdowns and colour flags for status","Clean layout your team can follow","A short how-to so you can run it too"],proof:"See my 30-tab command center under Work."},
+  items:["Dropdowns and colour flags for status","Clean layout your team can follow","A short how-to so you can run it too"],proof:"See my command center workbook under Work."},
  {t:"Canva designs and digital products",ic:"pen",s:"Handouts, checklists, social graphics, and printable products.",
   items:["Your colours and fonts","Files ready to share or print","Quick edits when you need them"],proof:"See the journal and Excel guide under Work."},
  {t:"Data entry and admin",ic:"store",s:"Fast, accurate entry into forms, sheets and documents.",
@@ -533,8 +532,7 @@ var STEPS=[
 var PROOF=[
  {s:"ready",t:"64 WPM at 98% accuracy",d:"Timed Monkeytype test, Oct 2026. I'll retake it live on a call."},
  {s:"ready",t:"Civil Service Exam, Professional",d:"Passed Mar 2026. Verifiable on request."},
- {s:"ready",t:"Two digital products designed",d:"30-Day Life Lessons Journal and Excel Essentials guide."},
- {s:"ready",t:"A 30-tab workbook I run daily",d:"Task log, typing trend, trackers. I can screen-share it."},
+ {s:"ready",t:"A tracker workbook I run daily",d:"Task log, typing trend, trackers. I can screen-share it."},
  {s:"ready",t:"US-hour overnight schedule",d:"11 PM to 8 AM Philippine time, Mon to Fri."},
  {s:"building",t:"Hand-built Excel samples",d:"Lookups, pivots and charts, each with a recording of me explaining it."},
  {s:"building",t:"6-slide presentation sample",d:"How I handle a case from start to finish, using no real company data."},
@@ -610,7 +608,7 @@ document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;if(!$
 /* tools */
 var TOOLLIST=[
  {n:"Claude",c:"AI assistant",lv:"used",bg:"#b4532f",u:"Planning, drafts and checking my work every day."},
- {n:"Google Sheets",c:"Google Workspace",lv:"used",bg:"#1e8e3e",u:"My 30-tab command center and typing log."},
+ {n:"Google Sheets",c:"Google Workspace",lv:"used",bg:"#1e8e3e",u:"My command center workbook and typing log."},
  {n:"Google Drive",c:"Google Workspace",lv:"used",bg:"#4285f4",u:"Keeping designs, proofs and files organized."},
  {n:"Google Docs",c:"Google Workspace",lv:"used",bg:"#1a73e8",u:"Guides, study notes and written samples."},
  {n:"Gmail",c:"Google Workspace",lv:"used",bg:"#d93025",u:"Shop email forwarding and client replies."},
